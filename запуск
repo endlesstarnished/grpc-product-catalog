@@ -1,0 +1,9 @@
+установить модули python -m pip install grpcio grpcio-tools
+перегенерировать файлы (если надо) python -m grpc_tools.protoc -I. --python_out=. --grpc_python_out=. product_service.proto
+# В server.py измените порт если занят
+server.add_insecure_port('[::]:50052')  # вместо 50051
+# В client.py тоже измените
+channel = grpc.insecure_channel('localhost:50052')
+перейти в нужную папку cd C:\Users\Icecr\Desktop\MyGrpcProject\grpc-product-catalog
+открыть терминал и вписать python server.py
+потом открыть другой терминал и вписать python client.py
